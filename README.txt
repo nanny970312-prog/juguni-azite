@@ -1,6 +1,8 @@
-주(酒)거니 받거니 온라인 아지트
-
-index.html을 브라우저에서 열면 로컬 미리보기로 사용할 수 있습니다. 이 모드의 게시물은 해당 브라우저에만 저장됩니다.
-공동 사용 서버 실행: Python 3.10 이상에서 pip install -r requirements.txt 실행 후 환경변수 ADMIN_PASSWORD에 강한 비밀번호를 설정하고 python server.py 실행. http://localhost:5000 접속.
-외부 공개: Python 웹 호스팅에 이 폴더를 배포하고 시작 명령 gunicorn server:app (PORT 바인딩은 호스트 안내에 따름). ADMIN_PASSWORD 설정 및 DATA_DIR을 영구 저장 디스크 경로로 지정해야 합니다. HTTPS를 활성화하고 데이터 폴더를 정기 백업하세요. 무료 호스팅은 영구 디스크를 제공하지 않을 수 있습니다. 공개 전 업로드 제한, 스팸 방지, 접근 제어를 추가하는 것이 좋습니다. 현재 링크 접속자는 누구나 글과 사진을 읽고 올릴 수 있습니다. 관리자 모드는 하단 버튼에서 비밀번호를 입력하면 수정 및 삭제 가능하며 서버에서 검증합니다.
-모임 일정 변경/추가는 index.html의 events 배열을 수정하세요. 소개는 관리자 모드에서 수정 가능합니다. 폰트는 Google Fonts 연결 시 표시됩니다.
+Supabase 연동 버전
+Render Python Web Service:
+Build: pip install -r requirements.txt
+Start: gunicorn server:app
+환경변수: SUPABASE_URL, SUPABASE_KEY (서버 전용 secret 또는 legacy service_role), ADMIN_PASSWORD (강력한 비밀번호)
+비밀 키는 GitHub에 올리지 마세요.
+SQL로 posts, intros 테이블과 비공개 photos 버킷을 먼저 생성합니다.
+공개 웹사이트에서는 링크를 아는 누구나 글 및 사진을 읽고 올릴 수 있습니다. 민감한 개인정보나 동의 없는 사진은 게시하지 마세요. 공개 운영 전 업로드 제한 및 접근 제어를 추가하는 것이 좋습니다.
